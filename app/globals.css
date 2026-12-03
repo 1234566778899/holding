@@ -46,6 +46,11 @@ html.lenis, html.lenis body { height: auto; }
 @utility chamfer-tr { clip-path: polygon(0 0, calc(100% - 64px) 0, 100% 64px, 100% 100%, 0 100%); }
 @utility chamfer-br { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 64px), calc(100% - 64px) 100%, 0 100%); }
 
+/* tarjetas encadenadas en flecha (página de HEN Capital) */
+@utility chevron-first { clip-path: polygon(0 0, calc(100% - 32px) 0, 100% 50%, calc(100% - 32px) 100%, 0 100%); border-radius: 12px 0 0 12px; }
+@utility chevron-mid { clip-path: polygon(0 0, calc(100% - 32px) 0, 100% 50%, calc(100% - 32px) 100%, 0 100%, 32px 50%); }
+@utility chevron-last { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 32px 50%); border-radius: 0 12px 12px 0; }
+
 /* barra corta de color bajo los títulos */
 @utility title-bar { display: block; width: 32px; height: 3px; background: currentColor; }
 

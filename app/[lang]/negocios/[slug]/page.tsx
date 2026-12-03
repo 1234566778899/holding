@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { Header } from '@/components/Header'
 import { Footer } from '@/components/Footer'
+import { CapitalPage } from '@/components/hen-capital/CapitalPage'
 import { SectionRail } from '@/components/SectionRail'
 import { Counter, GrowBlock, Reveal, RevealImage, WordsReveal } from '@/components/motion'
 import { MoreLink, SectionTitle } from '@/components/ui'
@@ -27,7 +28,7 @@ export async function generateMetadata({ params }: PageProps<'/[lang]/negocios/[
   const { lang, slug } = await params
   const d = load(lang, slug)
   if (!d) return {}
-  const title = `${d.line.tag} · HEN Holding Corp`
+  const title = slug === 'finanzas' ? `HEN Capital · ${d.line.tag} · HEN Holding Corp` : `${d.line.tag} · HEN Holding Corp`
   const url = `/${lang}/negocios/${slug}`
   const images = [d.line.image]
   return {
@@ -49,6 +50,8 @@ async function LinePageContent({ params }: { params: PageProps<'/[lang]/negocios
   const d = load(rawLang, slug)
   if (!d) notFound()
   const { lang, c, line, detail, ui } = d
+  // La línea de finanzas tiene diseño propio con la marca HEN Capital
+  if (slug === 'finanzas') return <CapitalPage lang={lang} c={c} />
   const index = c.businesses.findIndex((b) => b.slug === slug)
   const others = c.businesses.filter((b) => b.slug !== slug)
   const figures = lineFigures[slug as Slug]
